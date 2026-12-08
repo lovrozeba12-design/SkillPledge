@@ -1,0 +1,14 @@
+@model ProjectStatus
+
+@{
+    var badgeClass = Model switch
+    {
+        ProjectStatus.Open => "text-bg-success",
+        ProjectStatus.InProgress => "text-bg-primary",
+        ProjectStatus.Completed => "text-bg-secondary",
+        _ => "text-bg-light"
+    };
+    var label = Model == ProjectStatus.InProgress ? "In progress" : Model.ToString();
+}
+
+<span class="badge @badgeClass">@label</span>
