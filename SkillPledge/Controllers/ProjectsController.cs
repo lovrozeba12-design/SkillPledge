@@ -9,6 +9,7 @@ public class ProjectsController(ApplicationDbContext dbContext) : Controller
     public async Task<IActionResult> Index()
     {
         var projects = await dbContext.Projects
+            .AsNoTracking()
             .Include(project => project.SkillsNeeded)
             .OrderByDescending(project => project.CreatedAt)
             .ToListAsync();
@@ -19,6 +20,7 @@ public class ProjectsController(ApplicationDbContext dbContext) : Controller
     public async Task<IActionResult> Details(int id)
     {
         var project = await dbContext.Projects
+            .AsNoTracking()
             .Include(project => project.Owner)
             .Include(project => project.SkillsNeeded)
             .Include(project => project.Pledges)
